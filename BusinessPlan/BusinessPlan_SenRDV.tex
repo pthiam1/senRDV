@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{colortbl}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit}
+
+\geometry{margin=2.5cm}
+\setstretch{1.15}
+\setlength{\headheight}{14pt}
+
+\definecolor{Primary}{HTML}{0E3A5B}
+\definecolor{Accent}{HTML}{1E6FA8}
+\definecolor{SoftBg}{HTML}{F4F8FC}
+\definecolor{TableHead}{HTML}{DCEAF6}
+\definecolor{RowAlt}{HTML}{F7FBFF}
+
+\hypersetup{
+        colorlinks=true,
+        linkcolor=Primary,
+        urlcolor=Accent,
+        citecolor=Accent,
+        pdftitle={Business Plan - SenRDV},
+        pdfauthor={THIAM Papa abdoulaye (Developpeur Fullstackr)}
+}
+
+\titleformat{\section}
+    {\Large\bfseries\color{Primary}}
+    {\thesection}{0.8em}{}
+
+\titleformat{\subsection}
+    {\large\bfseries\color{Accent}}
+    {\thesubsection}{0.7em}{}
+
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{Primary}{\textbf{Business Plan -- SenRDV}}}
+\fancyhead[R]{\textcolor{Accent}{27 février 2026}}
+\fancyfoot[C]{\textcolor{Primary}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\makecover}{
+\begin{titlepage}
+        \thispagestyle{empty}
+        \colorbox{SoftBg}{
+                \parbox{\dimexpr\textwidth-2\fboxsep\relax}{
+                        \vspace{0.8cm}
+                        \centering
+                        {\Huge\bfseries\color{Primary} Business Plan}\\[0.25cm]
+                        {\Large\bfseries\color{Accent} SenRDV}\\[0.7cm]
+                        {\large Plateforme SaaS de gestion de rendez-vous\\
+                        pour les administrations au Sénégal}\\[1.1cm]
+                        \textcolor{Primary}{\rule{0.75\textwidth}{1pt}}\\[0.9cm]
+                        {\Large\textbf{THIAM Papa abdoulaye}}\\[0.2cm]
+                        {\large Developpeur Fullstackr}\\[1.1cm]
+                        {\large \textcolor{Primary}{27 février 2026}}
+                        \vspace{0.8cm}
+                }
+        }
+\end{titlepage}
+}
+
+\title{\textbf{Business Plan -- SenRDV}\\
+\large Plateforme SaaS de gestion de rendez-vous pour les administrations au Sénégal}
+\author{THIAM Papa abdoulaye (Developpeur Fullstackr)}
+\date{27 février 2026}
+
+\begin{document}
+
+\makecover
+\tableofcontents
+\newpage
+
+\section{Résumé exécutif}
+SenRDV est une solution SaaS (Software as a Service) de gestion de rendez-vous destinée aux administrations sénégalaises (mairies, hôpitaux, universités, ministères, agences publiques). Le produit digitalise le parcours citoyen, réduit les files d'attente et améliore la productivité administrative grâce à une plateforme web et mobile personnalisable.
+
+L'ambition est de devenir une référence nationale de la prise de rendez-vous institutionnelle, puis de s'étendre à l'Afrique francophone. Le modèle économique repose principalement sur l'abonnement B2G/B2B institutionnel, complété par des prestations d'installation, d'accompagnement et de maintenance.
+
+\section{Problème et opportunité}
+\subsection{Problèmes observés}
+Dans de nombreuses administrations :
+\begin{itemize}
+    \item files d'attente longues et désorganisées ;
+    \item manque de visibilité sur les flux de citoyens ;
+    \item forte dépendance aux procédures papier ;
+    \item absences fréquentes aux rendez-vous faute de rappels ;
+    \item difficulté à produire des statistiques d'activité fiables.
+\end{itemize}
+
+\subsection{Opportunité de marché}
+La digitalisation des services publics au Sénégal accélère. Les institutions recherchent des solutions pragmatiques, locales et conformes aux exigences de sécurité des données. SenRDV répond à ce besoin avec une offre simple à déployer, personnalisable et adaptée aux réalités opérationnelles du terrain.
+
+\section{Solution proposée : SenRDV}
+\subsection{Proposition de valeur}
+SenRDV permet à une administration de gérer la prise de rendez-vous de bout en bout : planification, notification, accueil, suivi statistique et amélioration continue.
+
+\subsection{Fonctionnalités principales (MVP)}
+\textbf{Côté citoyen :}
+\begin{itemize}
+    \item prise de rendez-vous en ligne ;
+    \item choix du service, de la date et du créneau ;
+    \item confirmation et rappels par SMS/WhatsApp ;
+    \item modification/annulation du rendez-vous ;
+    \item QR code de check-in à l'arrivée.
+\end{itemize}
+
+\textbf{Côté administration :}
+\begin{itemize}
+    \item tableau de bord et indicateurs de performance ;
+    \item gestion des agents, des guichets et des créneaux ;
+    \item règles de priorité (urgence, VIP, cas sensibles) ;
+    \item paramétrage multi-sites ;
+    \item export des données (PDF/Excel).
+\end{itemize}
+
+\subsection{Personnalisation et marque blanche}
+\begin{itemize}
+    \item logo, identité visuelle et couleurs de l'institution ;
+    \item URL dédiée (ex. : rdv.mairie-dakar.sn) ;
+    \item activation/désactivation de modules ;
+    \item options de déploiement cloud ou hébergement local.
+\end{itemize}
+
+\section{Analyse de marché}
+\subsection{Segments cibles}
+\begin{itemize}
+    \item administrations locales : mairies et collectivités ;
+    \item santé publique : hôpitaux et centres de santé ;
+    \item enseignement supérieur : universités et écoles ;
+    \item ministères et agences nationales.
+\end{itemize}
+
+\subsection{Clients prioritaires (phase pilote)}
+\begin{itemize}
+    \item une mairie de taille intermédiaire ;
+    \item une clinique/hôpital ;
+    \item une université publique ou privée.
+\end{itemize}
+
+\subsection{Concurrence et différenciation}
+Les alternatives actuelles sont souvent :
+\begin{itemize}
+    \item des outils généralistes non adaptés au contexte administratif local ;
+    \item des solutions papier ou semi-numériques ;
+    \item des développements internes coûteux et difficiles à maintenir.
+\end{itemize}
+
+\textbf{Différenciateurs SenRDV :}
+\begin{itemize}
+    \item adaptation au contexte sénégalais ;
+    \item support local et formation ;
+    \item forte personnalisation institutionnelle ;
+    \item intégration SMS fiable ;
+    \item possibilité d'interface multilingue (français, wolof à terme).
+\end{itemize}
+
+\section{Modèle économique}
+\subsection{Sources de revenus}
+\begin{enumerate}
+    \item Abonnement mensuel (SaaS) ;
+    \item Licence annuelle institutionnelle ;
+    \item Frais d'installation, migration et paramétrage ;
+    \item Contrat de maintenance et support ;
+    \item Services additionnels (formation, reporting avancé, modules métiers).
+\end{enumerate}
+
+\subsection{Grille tarifaire indicative}
+\begin{center}
+\rowcolors{2}{RowAlt}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{5cm} >{\raggedright\arraybackslash}p{4cm}}
+\toprule
+\rowcolor{TableHead}\textbf{Segment} & \textbf{Offre} & \textbf{Tarif indicatif} \\
+\midrule
+Petite mairie / structure locale & Abonnement mensuel & 100\,000 -- 250\,000 FCFA / mois \\
+Grande institution & Abonnement mensuel premium & 500\,000 -- 1\,500\,000 FCFA / mois \\
+Institution publique (contrat annuel) & Licence + maintenance & 2 -- 10 millions FCFA / an \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Stratégie commerciale et go-to-market}
+\subsection{Approche de vente}
+\begin{itemize}
+    \item vente consultative auprès des décideurs (DSI, secrétariats généraux, directions administratives) ;
+    \item démonstration fonctionnelle sur cas réels ;
+    \item offre pilote à coût réduit avec objectifs mesurables ;
+    \item transformation du pilote en contrat annuel.
+\end{itemize}
+
+\subsection{Canaux d'acquisition}
+\begin{itemize}
+    \item prospection directe institutionnelle ;
+    \item réseau professionnel et recommandations ;
+    \item partenariats avec intégrateurs IT locaux ;
+    \item événements numériques/publics et salons sectoriels.
+\end{itemize}
+
+\subsection{Objectif commercial initial (12 mois)}
+\begin{itemize}
+    \item obtenir 1 à 3 clients pilotes ;
+    \item convertir au moins 2 pilotes en contrats annuels ;
+    \item bâtir des références publiables et études de cas.
+\end{itemize}
+
+\section{Plan opérationnel}
+\subsection{Architecture technique recommandée}
+\begin{itemize}
+    \item Backend : Node.js (NestJS) ou Laravel ;
+    \item Base de données : PostgreSQL ;
+    \item Frontend web : React/Next.js ;
+    \item Mobile : React Native ou Flutter ;
+    \item Notifications : SMS local + WhatsApp Business API ;
+    \item Hébergement : cloud (AWS/Azure) ou local selon contraintes client.
+\end{itemize}
+
+\subsection{Architecture logique détaillée (version complète)}
+\begin{center}
+\begin{tikzpicture}[
+    font=\small,
+    node distance=0.95cm,
+    box/.style={draw=Primary, rounded corners=3pt, very thick, align=left, fill=SoftBg, inner sep=7pt, text width=8.9cm},
+    smallbox/.style={draw=Primary, rounded corners=3pt, very thick, align=left, fill=SoftBg, inner sep=6pt, text width=4.1cm},
+    arrow/.style={-{Latex[length=3mm,width=2mm]}, very thick, draw=Accent}
+]
+
+\node[box] (clients) {
+\textbf{Clients / Utilisateurs}\\
+\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\\
+Web App (React/Next.js)\\
+Mobile App (Flutter)\\
+Notifications (SMS/WhatsApp)
+};
+
+\node[box, below=of clients] (gateway) {
+\textbf{API Gateway}\\
+Auth, Rate Limiting, Logging, Versioning
+};
+
+\node[box, below=of gateway] (services) {
+\textbf{Backend Services}\\
+\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\textemdash\\
+1. Auth \& User Service\\
+2. Rendez-vous Service\\
+3. Notification Service\\
+4. Administration Management\\
+5. Reporting \& Analytics
+};
+
+\node[smallbox, below left=1.15cm and -0.2cm of services] (postgres) {
+\textbf{PostgreSQL}\\
+(Users, RDV, Logs)
+};
+
+\node[smallbox, below=1.15cm of services] (redis) {
+\textbf{Redis / Cache}\\
+(Sessions, Rate Limiting)
+};
+
+\node[smallbox, below right=1.15cm and -0.2cm of services] (storage) {
+\textbf{File Storage}\\
+(Docs, PDF, Images)
+};
+
+\node[box, below=1.15cm of redis] (admin) {
+\textbf{Admin Dashboard}\\
+Web App d'administration
+};
+
+\draw[arrow] (clients) -- node[right, text=Accent] {HTTPS / REST / GraphQL} (gateway);
+\draw[arrow] (gateway) -- (services);
+\draw[arrow] (services) -- (postgres);
+\draw[arrow] (services) -- (redis);
+\draw[arrow] (services) -- (storage);
+\draw[arrow] (services) -- (admin);
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{Description des flux :}
+\begin{itemize}
+    \item les citoyens et agents utilisent les applications web/mobile pour créer, modifier et suivre les rendez-vous ;
+    \item toutes les requêtes transitent par l'API Gateway (authentification, journalisation, limitation de débit, versioning) ;
+    \item les microservices backend traitent la logique métier de manière découplée ;
+    \item PostgreSQL stocke les entités principales (utilisateurs, rendez-vous, journaux) ;
+    \item Redis améliore les performances (sessions, cache, quotas d'appels API) ;
+    \item le stockage de fichiers conserve les documents administratifs, pièces jointes et exports PDF ;
+    \item le tableau de bord d'administration centralise supervision, pilotage opérationnel et reporting.
+\end{itemize}
+
+\textbf{Exigences non fonctionnelles associées :}
+\begin{itemize}
+    \item haute disponibilité et reprise après incident ;
+    \item sécurité des données (chiffrement en transit et au repos, gestion des accès) ;
+    \item observabilité (logs centralisés, métriques, alertes) ;
+    \item scalabilité horizontale des services critiques (API Gateway, Service RDV, Notifications).
+\end{itemize}
+
+\subsection{Feuille de route produit}
+\begin{enumerate}
+    \item \textbf{M0--M3} : MVP fonctionnel, sécurité de base, tests pilotes internes ;
+    \item \textbf{M4--M6} : premier déploiement client et ajustements métiers ;
+    \item \textbf{M7--M12} : industrialisation, reporting avancé, montée en charge ;
+    \item \textbf{Après M12} : extension régionale et nouveaux modules (paiement, e-ticketing, IA de prévision des flux).
+\end{enumerate}
+
+\section{Aspects juridiques et conformité}
+\begin{itemize}
+    \item formalisation légale de l'activité (RCCM, NINEA, contrats) ;
+    \item conformité à la réglementation de protection des données ;
+    \item clauses de confidentialité et engagements de sécurité ;
+    \item contrat de maintenance (SLA : disponibilité, support, délais de correction).
+\end{itemize}
+
+\section{Prévisions financières (hypothèses simplifiées)}
+\subsection{Hypothèses}
+\begin{itemize}
+    \item scénario prudent avec acquisition progressive ;
+    \item panier moyen évolutif selon la taille des institutions ;
+    \item coûts principaux : développement, hébergement, support, prospection.
+\end{itemize}
+
+\subsection{Projection qualitative sur 3 ans}
+\begin{itemize}
+    \item \textbf{Année 1} : investissement produit + 1 à 3 clients pilotes ;
+    \item \textbf{Année 2} : croissance commerciale, standardisation des déploiements ;
+    \item \textbf{Année 3} : optimisation de la marge, expansion sous-régionale.
+\end{itemize}
+
+\section{Analyse des risques et mitigation}
+\rowcolors{2}{RowAlt}{white}
+\begin{longtable}{p{5cm} p{4cm} p{6cm}}
+\toprule
+\rowcolor{TableHead}\textbf{Risque} & \textbf{Impact} & \textbf{Mesures de mitigation} \\
+\midrule
+Cycles de décision publics longs & Élevé & Pilotes rapides, preuve d'impact, suivi institutionnel régulier \\
+Résistance au changement & Moyen/Élevé & Formation, accompagnement terrain, interfaces simples \\
+Contraintes de connectivité & Moyen & Optimisation mobile, mécanismes de reprise, support local \\
+Exigences de sécurité élevées & Élevé & Hébergement adapté, chiffrement, politique d'accès stricte \\
+Pression sur les coûts & Moyen & Offres modulaires, mutualisation technique, phasage des modules \\
+\bottomrule
+\end{longtable}
+
+\section{Vision et conclusion}
+SenRDV se positionne comme un levier concret de modernisation administrative au Sénégal. Le projet combine utilité publique, viabilité économique et potentiel d'industrialisation. En commençant par des pilotes bien ciblés et mesurables, l'objectif est de bâtir une référence nationale solide, puis d'étendre la solution à d'autres marchés francophones.
+
+\vspace{1cm}
+\noindent\textbf{Besoin de financement / accompagnement (optionnel) :}
+\begin{itemize}
+    \item financement d'amorçage pour accélérer le développement et la prospection ;
+    \item partenariats institutionnels pour faciliter les premiers déploiements ;
+    \item accompagnement juridique et conformité pour marchés publics.
+\end{itemize}
+
+\end{document}
